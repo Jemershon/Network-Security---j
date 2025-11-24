@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="Shield logo">
+  <!-- Single-color shield that adapts with currentColor for theme contrast -->
+  <g transform="translate(8,6)" fill="currentColor" stroke="none">
+    <path d="M24 2c8 0 16 6 16 14 0 14-10 22-16 26-6-4-16-12-16-26C8 8 16 2 24 2z"/>
+    <rect x="26" y="26" width="6" height="10" rx="2" fill="white" fill-opacity="0.0"/>
+    <circle cx="22" cy="22" r="3" fill="currentColor"/>
+  </g>
+</svg>

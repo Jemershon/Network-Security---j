@@ -1,0 +1,489 @@
+/* Modal styles */
+.modal {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(16,24,40,0.18);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 2000;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 220ms ease, visibility 220ms ease;
+}
+.modal.show {
+	opacity: 1;
+	visibility: visible;
+}
+.modal-content {
+	background: #fff;
+	color: #222;
+	border-radius: 16px;
+	box-shadow: 0 8px 32px rgba(20,40,80,0.18);
+	padding: 32px 28px;
+	min-width: 320px;
+	max-width: 90vw;
+	text-align: center;
+	transform: translateY(-10px) scale(0.98);
+	transition: transform 220ms cubic-bezier(.2,.9,.2,1), opacity 200ms ease;
+	opacity: 0;
+}
+.modal.show .modal-content {
+	transform: translateY(0) scale(1);
+	opacity: 1;
+}
+.modal-actions {
+	display: flex;
+	gap: 16px;
+	margin-top: 24px;
+	justify-content: center;
+}
+body.dark .modal-content {
+	background: #232b3a;
+	color: #e5e7eb;
+}
+body.dark .field label {
+	color: #a3aed6;
+	background: transparent;
+}
+body.dark .field input:focus + label,
+body.dark .field input:not(:placeholder-shown):not([value=""]) + label,
+body.dark .field input:valid + label {
+	color: #60a5fa;
+	background: #232b3a;
+}
+/* Dark mode toggle inside header (theme-aware) */
+#darkToggle {
+	position: static;
+	z-index: 1200;
+	width: auto;
+	min-width: 44px;
+	height: 40px;
+	padding: 0 12px;
+	font-size: 18px;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	color: var(--accent-dark);
+	box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+
+/* Dark mode variant for the toggle */
+body.dark #darkToggle {
+	background: rgba(255,255,255,0.04);
+	border-color: rgba(255,255,255,0.06);
+	color: #f8fafc;
+	box-shadow: 0 6px 18px rgba(2,6,23,0.36);
+}
+/* Dark mode styles */
+body.dark {
+	background: linear-gradient(120deg, #181f2a 0%, #232b3a 100%);
+}
+body.dark .box {
+	background: #232b3a;
+	color: #e5e7eb;
+	box-shadow: 0 6px 24px rgba(20,40,80,0.18);
+}
+body.dark h1, body.dark .subtitle, body.dark .footer {
+	color: #e5e7eb;
+}
+body.dark .btn {
+	background: #374151;
+	color: #fff;
+	border-color: #374151;
+}
+body.dark .btn.outline {
+	background: #232b3a;
+	color: #3b82f6;
+	border-color: #3b82f6;
+}
+body.dark input {
+	background: #181f2a;
+	color: #e5e7eb;
+	border-color: #374151;
+}
+/* tweak logo color & shadow in dark mode for contrast */
+body.dark .box .logo img {
+	color: #60a5fa; /* lighter blue for visibility on dark backgrounds */
+	filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));
+}
+body.dark .hint {
+	color: #94a3b8;
+}
+body.dark .msg {
+	color: #ef4444;
+}
+body.dark .msg.success {
+	color: #10b981;
+}
+body.dark .footer .tag-html { color: #60a5fa; }
+body.dark .footer .tag-css { color: #34d399; }
+body.dark .footer .tag-js { color: #fbbf24; }
+body.dark .footer .tag-mongo { color: #22c55e; }
+/* Homepage userBox hidden by default */
+#userBox {
+	display: none;
+}
+
+/* Top-right logout button (theme-aware) */
+#topLogout {
+	position: static;
+	display: none !important;
+	padding: 0 14px;
+	height: 40px;
+	border-radius: 10px;
+	background: var(--card);
+	border: 1px solid var(--border);
+	color: var(--accent-dark);
+	z-index: 1200;
+	width: auto;          /* override .btn width:100% */
+	min-width: 78px;
+	text-align: center;
+	box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.small-ghost {
+	background: var(--card);
+	box-shadow: none;
+	padding: 0 10px;
+	font-size: 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 40px;
+	min-width: 44px;
+	border-radius: 10px;
+}
+
+/* show top logout when body has logged-in class */
+body.logged-in #topLogout {
+	display: inline-flex !important;
+	align-items: center;
+}
+
+/* Dark mode: make ghost buttons darker and text lighter for contrast */
+body.dark #topLogout,
+body.dark .small-ghost {
+	background: rgba(255,255,255,0.04);
+	border-color: rgba(255,255,255,0.06);
+	color: #f8fafc;
+	box-shadow: 0 6px 18px rgba(2,6,23,0.36);
+}
+
+/* Footer tag colors */
+.footer .tag { font-weight: 600; }
+.footer .tag-html { color: #3b82f6; }
+.footer .tag-css { color: #10b981; }
+.footer .tag-js { color: #f59e42; }
+.footer .tag-mongo { color: #47a248; }
+/* Password eye icon styles */
+.pwfield {
+	position: relative;
+}
+.eye-btn {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	outline: none;
+	display: flex;
+	align-items: center;
+}
+.eye-btn svg {
+	display: block;
+	transition: opacity 0.2s;
+}
+/* Floating label fields */
+.field {
+	position: relative;
+	margin-bottom: 18px;
+}
+.field input {
+	width: 100%;
+	padding: 14px 10px 6px 10px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	font-size: 15px;
+	background: #f8fafc;
+	transition: border 0.2s;
+}
+.field input:focus {
+	border-color: var(--accent);
+	outline: none;
+}
+.field label {
+	position: absolute;
+	left: 12px;
+	top: 14px;
+	color: var(--muted);
+	font-size: 15px;
+	background: transparent;
+	pointer-events: none;
+	transition: all 0.18s cubic-bezier(.4,0,.2,1);
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown):not([value=""]) + label,
+.field input:valid + label {
+	top: -8px;
+	left: 8px;
+	font-size: 12px;
+	color: var(--accent-dark);
+	background: var(--card);
+	padding: 0 4px;
+}
+
+:root {
+	--bg: #f3f6fb;
+	--card: #fff;
+	--accent: #3b82f6;
+	--accent-dark: #2563eb;
+	--success: #10b981;
+	--danger: #ef4444;
+	--muted: #6b7280;
+	--border: #e5e7eb;
+	--shadow: 0 6px 24px rgba(20,40,80,0.10);
+}
+* {
+	box-sizing: border-box;
+	font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+body {
+	background: linear-gradient(120deg, var(--bg) 0%, #e9f0ff 100%);
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+}
+.box {
+	background: var(--card);
+	padding: 32px 28px 24px 28px;
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+	width: 350px;
+	max-width: 95vw;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+/* Prevent main content flash while client performs auth/navigation checks */
+.box {
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(6px);
+	transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+}
+body.auth-checked .box,
+body.logged-in .box {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition-delay: 0s;
+}
+.home {
+	padding-top: 40px;
+}
+.formbox {
+	padding-top: 32px;
+}
+.logo {
+	font-size: 40px;
+	margin-bottom: 12px;
+}
+
+/* Logo image styling */
+.logo img {
+	width: 56px; /* slightly larger for visibility on light cards */
+	height: 56px;
+	display: block;
+	margin-bottom: 12px;
+	background: transparent;
+	filter: drop-shadow(0 6px 14px rgba(16,24,40,0.08)); /* subtle lift on light mode */
+	color: var(--accent-dark); /* drives `currentColor` in SVG */
+}
+h1 {
+	margin: 0 0 8px;
+	font-size: 24px;
+	font-weight: 600;
+	color: var(--accent-dark);
+}
+.subtitle {
+	color: var(--muted);
+	font-size: 15px;
+	margin-bottom: 18px;
+}
+.actions {
+	display: flex;
+	gap: 12px;
+	margin: 18px 0 24px 0;
+}
+.btn {
+	background: var(--accent);
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	padding: 10px 24px;
+	font-size: 16px;
+	font-weight: 500;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background 0.2s;
+	box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+}
+.btn:hover {
+	background: var(--accent-dark);
+	box-shadow: 0 4px 16px rgba(59,130,246,0.18);
+	transform: translateY(-2px) scale(1.04);
+}
+.btn.outline {
+	background: #fff;
+	color: var(--accent);
+	border: 2px solid var(--accent);
+}
+.btn.outline:hover {
+	background: var(--accent);
+	color: #fff;
+	box-shadow: 0 4px 16px rgba(59,130,246,0.18);
+	transform: translateY(-2px) scale(1.04);
+}
+body.dark .btn:hover {
+	background: #2563eb;
+	box-shadow: 0 4px 16px rgba(59,130,246,0.28);
+	transform: translateY(-2px) scale(1.04);
+}
+body.dark .btn.outline:hover {
+	background: #2563eb;
+	color: #fff;
+	box-shadow: 0 4px 16px rgba(59,130,246,0.28);
+	transform: translateY(-2px) scale(1.04);
+}
+form {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+label {
+	display: flex;
+	flex-direction: column;
+	font-size: 15px;
+	color: var(--accent-dark);
+	gap: 4px;
+}
+input {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	font-size: 15px;
+	margin-top: 2px;
+	background: #f8fafc;
+	transition: border 0.2s;
+}
+input:focus {
+	border-color: var(--accent);
+	outline: none;
+}
+button.btn {
+	width: 100%;
+	margin-top: 8px;
+}
+.muted {
+	color: var(--muted);
+	font-size: 13px;
+	margin-top: 12px;
+}
+.msg {
+	margin-top: 12px;
+	color: var(--danger);
+	font-size: 15px;
+	min-height: 20px;
+	text-align: center;
+}
+.msg.success {
+	color: var(--success);
+}
+.hint {
+	font-size: 13px;
+	color: var(--muted);
+	margin-bottom: 8px;
+}
+meter {
+	width: 100%;
+	height: 8px;
+	margin-bottom: 8px;
+	accent-color: var(--accent);
+}
+.footer {
+	margin-top: 32px;
+	font-size: 13px;
+	color: var(--muted);
+	text-align: center;
+}
+
+/* small utility */
+.hidden { display: none !important; }
+
+/* Header */
+.app-header {
+	position: fixed;
+	inset: 8px 16px 0 16px;
+	height: 56px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end; /* move nav/actions to right */
+	gap: 12px;
+	z-index: 1300;
+	pointer-events: auto;
+	background: rgba(255,255,255,0.5);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	border-radius: 12px;
+	padding: 6px 12px;
+}
+.nav { display:flex; gap:12px; align-items:center }
+.nav-link { color: var(--accent-dark); text-decoration: none; font-weight:600; padding:6px 10px; border-radius:8px }
+.nav-link:hover { background: rgba(59,130,246,0.06) }
+
+/* Dark mode: nav links should match header ghost button text for consistent contrast */
+body.dark .nav-link {
+	color: #f8fafc;
+}
+body.dark .nav-link:hover {
+	background: rgba(255,255,255,0.04);
+}
+.header-actions { display:flex; gap:8px; align-items:center }
+
+/* Prevent flash: hide header actions until auth check completes */
+.header-actions {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 180ms ease, visibility 0s linear 180ms;
+}
+body.auth-checked .header-actions,
+body.logged-in .header-actions {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+/* ensure main is not covered by fixed header */
+main.box.home, main.box.formbox { margin-top: 80px; }
+
+/* dark header style */
+body.dark .app-header {
+	background: rgba(35,43,58,0.35);
+}

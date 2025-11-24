@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Register - Simple Auth</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <nav class="nav">
+        <a class="nav-link" href="/">Home</a>
+        <a id="navProfile" class="nav-link hidden" href="/profile.html">Profile</a>
+      </nav>
+      <div class="header-actions">
+        <button id="darkToggle" class="btn small-ghost" aria-label="Toggle dark mode">🌙</button>
+        <button id="topLogout" class="btn small-ghost">Logout</button>
+      </div>
+    </header>
+    <main class="box formbox">
+      <div class="logo"><img src="/assets/logo-lock.svg" alt="Simple Auth logo" /></div>
+      <h1>Create Account</h1>
+      <form id="registerForm">
+        <div class="field">
+          <input name="name" required autocomplete="name" placeholder="" title="Full name" />
+          <label>Name</label>
+        </div>
+        <div class="field">
+          <input name="username" required autocomplete="username" placeholder="" title="Username" />
+          <label>Username</label>
+        </div>
+        <!-- Email field removed -->
+        <div class="field pwfield">
+          <input id="pw" name="password" type="password" required autocomplete="new-password" placeholder="" title="Password" />
+          <label>Password</label>
+          <button type="button" id="togglePw" tabindex="-1" aria-label="Show password" class="eye-btn">
+            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="#3b82f6" stroke-width="2" d="M1.5 12S5.5 5.5 12 5.5 22.5 12 22.5 12 18.5 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3" stroke="#3b82f6" stroke-width="2"/></svg>
+          </button>
+        </div>
+        <meter id="strength" min="0" max="4" value="0"></meter>
+        <div id="pwHint" class="hint">Use at least 8 characters, upper & lower case, number, and symbol.</div>
+        <button class="btn" type="submit">Create Account</button>
+      </form>
+      <p class="muted">Already have an account? <a href="/login.html">Login</a></p>
+      <div id="msg" class="msg"></div>
+    </main>
+    <script src="/register.js"></script>
+    <script src="/darkmode.js"></script>
+  </body>
+</html>

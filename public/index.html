@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simple Auth</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+    <nav class="nav">
+      <a class="nav-link hidden" href="/">Home</a>
+      <a id="navProfile" class="nav-link hidden" href="/profile.html">Profile</a>
+    </nav>
+    <div class="header-actions">
+      <button id="darkToggle" class="btn small-ghost" aria-label="Toggle dark mode">🌙</button>
+      <button id="topLogout" class="btn small-ghost">Logout</button>
+    </div>
+  </header>
+    <div id="logoutModal" class="modal">
+      <div class="modal-content">
+        <h2>Confirm Logout</h2>
+        <p>Are you sure you want to log out?</p>
+        <div class="modal-actions">
+          <button id="cancelLogout" class="btn outline">Cancel</button>
+          <button id="confirmLogout" class="btn">Yes, Logout</button>
+        </div>
+      </div>
+    </div>
+    <main class="box home" id="mainBox">
+      <div class="logo"><img src="/assets/logo-lock.svg" alt="Simple Auth logo" /></div>
+      <h1 id="welcomeTitle">Simple Auth</h1>
+      <p class="subtitle" id="welcomeSubtitle">A secure login & registration demo</p>
+      <div class="actions" id="actions">
+        <a class="btn" href="/register.html">Create Account</a>
+        <a class="btn outline" href="/login.html">Login</a>
+      </div>
+      <div id="userBox">
+        <p class="subtitle">Hello, <span id="username"></span>!</p>
+        <button class="btn" id="logoutBtn">Logout</button>
+      </div>
+      <footer class="footer">Made with <span class="tag tag-html">HTML</span>, <span class="tag tag-css">CSS</span>, <span class="tag tag-js">JS</span> & <span class="tag tag-mongo">MongoDB</span></footer>
+    </main>
+    <script src="/home.js"></script>
+    <script src="/darkmode.js"></script>
+  </body>
+</html>
